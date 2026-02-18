@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(for pkg in \"@react-navigation/native\" \"@react-navigation/native-stack\" \"react-native-screens\" \"redux-persist\" \"@react-native-async-storage/async-storage\")",
+      "Bash(do if [ -d \"node_modules/$pkg\" ])",
+      "Bash(then echo \"$pkg: ✓ installed\")",
+      "Bash(else echo \"$pkg: ✗ MISSING\")",
+      "Bash(fi)",
+      "Bash(done)"
+    ]
+  }
+}

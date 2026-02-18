@@ -1,6 +1,146 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# MovieBox - React Native Movie Browser
 
-# Getting Started
+A beginner-friendly React Native app demonstrating core concepts: navigation, API integration, Redux state management, local persistence, and infinite scrolling.
+
+## 📱 Features
+
+- **Browse Popular Movies**: Infinite scrolling list of trending movies from TMDB
+- **Search Movies**: Real-time search with debounced input
+- **Movie Details**: Full information including poster, overview, ratings
+- **Favorites**: Add/remove favorites with local persistence (survives app restart)
+- **App Lifecycle Awareness**: Monitors and logs app state changes (foreground/background)
+
+## 🛠️ Technologies Used
+
+- **React Native CLI** (JavaScript - no TypeScript)
+- **Redux Toolkit** - State management
+- **Redux Persist** + AsyncStorage - Local data persistence
+- **React Navigation** - Stack navigation
+- **TMDB API** - Movie data source
+- **Fetch API** - Network requests
+
+## 🚀 Setup Instructions
+
+### Prerequisites
+
+- Node.js (v16+)
+- React Native development environment setup for iOS/Android
+- TMDB API key (free from https://www.themoviedb.org/settings/api)
+
+### Installation
+
+1. **Install dependencies**:
+   ```bash
+   npm install
+   # or
+   yarn install
+   ```
+
+2. **Install iOS pods** (macOS only):
+   ```bash
+   cd ios && pod install && cd ..
+   ```
+
+3. **Add your TMDB API key**:
+   - Open `src/api/tmdb.js`
+   - Replace `'paste-real-key-here'` with your actual API key:
+     ```javascript
+     const API_KEY = 'd20355efe5f346e047952e49f9a8153e';
+     ```
+
+4. **Run the app**:
+   ```bash
+   # iOS
+   npx react-native run-ios
+
+   # Android
+   npx react-native run-android
+   ```
+
+## 📂 Project Structure
+
+```
+MovieBox/
+├── src/
+│   ├── api/
+│   │   └── tmdb.js                  # API functions for TMDB
+│   ├── components/
+│   │   ├── MovieCard.js             # Reusable movie item component
+│   │   └── LoadingErrorView.js     # Loading/error state component
+│   ├── navigation/
+│   │   └── AppNavigator.js         # Stack navigator setup
+│   ├── redux/
+│   │   ├── moviesSlice.js          # Redux slice (actions + reducers)
+│   │   └── store.js                # Redux store + persist config
+│   ├── screens/
+│   │   ├── HomeScreen.js           # Main screen (popular + search)
+│   │   ├── MovieDetailScreen.js    # Movie details
+│   │   └── FavoritesScreen.js      # Saved favorites
+│   └── App.js                       # Root app component
+├── App.js                           # Entry point
+└── README.md
+```
+
+## 🎯 Key Decisions & Implementation Details
+
+### 1. **State Management**
+- Used Redux Toolkit for cleaner, less boilerplate code
+- Separated concerns: popular movies, search results, and favorites in one slice
+- Only favorites are persisted to AsyncStorage (not the entire movie list)
+
+### 2. **Infinite Scrolling**
+- FlatList's `onEndReached` with 0.5 threshold (triggers at 50% from bottom)
+- Separate pagination for popular movies and search results
+- Loading indicator shown at list footer during fetch
+
+### 3. **Search Implementation**
+- 500ms debounce to avoid API spam while user types
+- Clears results when search is cleared
+- Resets to page 1 on new search query
+
+### 4. **Data Persistence**
+- Redux Persist saves favorites to AsyncStorage
+- Favorites survive app kill/restart
+- Popular movies are NOT persisted (fetched fresh on app start)
+
+### 5. **App Lifecycle**
+- AppState listener in src/App.js logs state changes
+- Demonstrates awareness of foreground/background transitions
+- Could be extended to refresh data on foreground or pause tasks on background
+
+### 6. **UI/UX Decisions**
+- Dark theme (black background, Netflix-inspired red accent)
+- Heart icon (🤍/❤️) for favorites toggle
+- Loading states for better UX
+- Empty states with helpful messages
+- No external UI libraries (only core React Native components)
+
+## 🔧 Possible Improvements
+
+1. **Add Error Retry**: Button to retry failed API calls
+2. **Pagination Indicator**: Show "Page X of Y" in UI
+3. **Movie Genres**: Filter by genre using TMDB genre endpoints
+4. **Offline Mode**: Cache popular movies for offline viewing
+5. **Pull to Refresh**: Swipe down to reload
+6. **Animations**: Add smooth transitions between screens
+7. **Unit Tests**: Add Jest tests for Redux logic and components
+8. **Skeleton Loading**: Show placeholder cards while loading
+
+## 📝 Notes for Interviewers
+
+- **Clean Code**: Consistent formatting, meaningful variable names, helpful comments
+- **JavaScript**: Pure JavaScript implementation (no TypeScript)
+- **Best Practices**: Proper use of hooks (useEffect, useCallback)
+- **Error Handling**: All API calls wrapped in try-catch
+- **Scalability**: Easy to add more screens or features (e.g., trending, top-rated)
+
+## 📄 License
+
+This is a demo project for educational/interview purposes.
+
+## 🙋‍♂️ Questions?
+
+Built as a job assignment demonstrating React Native fundamentals. Feel free to reach out with questions!
 
 > **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
 
